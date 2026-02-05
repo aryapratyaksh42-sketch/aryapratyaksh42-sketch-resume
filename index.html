@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pratyaksh - Resume & Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #4a6bff;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --success: #28a745;
+    }
+
+    [data-theme="dark"] {
+      --dark: #f8f9fa;
+      --light: #1a1a2e;
+      --gray: #adb5bd;
+      background: #0f0f1a;
+      color: #e9ecef;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+      transition: all 0.4s ease;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #ffd700;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    #hero {
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%);
+      color: white;
+      text-align: center;
+      padding-top: 80px;
+    }
+
+    #hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+    }
+
+    #hero h2 {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .btn {
+      display: inline-block;
+      background: white;
+      color: var(--primary);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0.5rem;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 0;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      color: var(--primary);
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    [data-theme="dark"] .card {
+      background: #2d2d44;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .skill-bar {
+      background: #e9ecef;
+      height: 10px;
+      border-radius: 5px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .skill-bar {
+      background: #444;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0;
+      transition: width 1.5s ease-in-out;
+    }
+
+    /* Contact */
+    #contact form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    [data-theme="dark"] input, [data-theme="dark"] textarea {
+      background: #2d2d44;
+      color: white;
+      border-color: #555;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* You can add hamburger menu later */
+      }
+      #hero h1 { font-size: 2.8rem; }
+    }
+
+    /* Print styles */
+    @media print {
+      header, .theme-toggle, footer { display: none; }
+      body { background: white; color: black; }
+      section { padding: 40px 0; }
+      .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Pratyaksh</div>
+        <div class="nav-links">
+          <a href="#hero">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <h1>Hello, I'm Pratyaksh</h1>
+      <h2>Aspiring [Your Role] from Uttar Pradesh</h2>
+      <p style="font-size: 1.3rem; max-width: 700px; margin: 0 auto 2rem;">
+        Passionate about web development, problem-solving, and building useful things.
+      </p>
+      <a href="#projects" class="btn">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>I'm a [student / fresher / developer] from Uttar Pradesh with interest in web technologies, software development, and learning new things every day.</p>
+        </div>
+        <div class="card">
+          <h3>What I Do</h3>
+          <p>Building responsive websites, experimenting with JavaScript, contributing to open-source, and preparing for a career in tech.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" style="background:#f1f3f5;">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>HTML & CSS</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="card">
+          <h3>JavaScript</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+        </div>
+        <div class="card">
+          <h3>Git & GitHub</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+        <!-- Add more skills here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education (you can split into two sections if needed) -->
+  <section id="experience">
+    <div class="container">
+      <h2>Experience & Education</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>[Your Latest Role / Internship]</h3>
+          <p><strong>[Company/College]</strong> • [Dates]</p>
+          <ul>
+            <li>Built responsive web pages</li>
+            <li>Learned version control with Git</li>
+            <li>Collaborated on small projects</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>B.Tech [Branch]</h3>
+          <p><strong>[College Name]</strong> • [Year – Expected Year]</p>
+          <p>CGPA: X.XX</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" style="background:#f1f3f5;">
+    <div class="container">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Personal Resume Website</h3>
+          <p>Live static resume hosted on GitHub Pages using HTML, CSS & JS.</p>
+          <a href="https://aryapratyaksh42-sketch.github.io" target="_blank" class="btn">Live Demo</a>
+        </div>
+        <!-- Add 2–4 real projects here -->
+        <div class="card">
+          <h3>[Project 2 Name]</h3>
+          <p>Short description what it does and technologies used.</p>
+          <a href="#" class="btn">View Project</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <form id="contact-form">
+        <input type="text" placeholder="Your Name" required/>
+        <input type="email" placeholder="Your Email" required/>
+        <textarea rows="6" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Pratyaksh | Made with ❤️ & GitHub Pages</p>
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    const toggleBtn = document.querySelector('.theme-toggle');
+    const body = document.body;
+
+    toggleBtn.addEventListener('click', () => {
+      if (body.getAttribute('data-theme') === 'dark') {
+        body.removeAttribute('data-theme');
+        toggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+      } else {
+        body.setAttribute('data-theme', 'dark');
+        toggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+      }
+    });
+
+    // Skill bar animation
+    const skillFills = document.querySelectorAll('.skill-fill');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          skillFills.forEach(bar => {
+            bar.style.width = bar.getAttribute('data-width') + '%';
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    observer.observe(document.querySelector('#skills'));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Fake form submit (just alert for demo)
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Thank you! Your message has been sent (demo).');
+    });
+  </script>
+</body>
+</html>
